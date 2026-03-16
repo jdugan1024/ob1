@@ -13,7 +13,12 @@ import (
 
 	"open-brain-go/brain"
 	"open-brain-go/core"
+	"open-brain-go/extensions/calendar"
+	"open-brain-go/extensions/crm"
 	"open-brain-go/extensions/household"
+	"open-brain-go/extensions/jobhunt"
+	"open-brain-go/extensions/maintenance"
+	"open-brain-go/extensions/meals"
 )
 
 func main() {
@@ -43,6 +48,11 @@ func main() {
 
 	core.Register(s, app)
 	household.Register(s, app)
+	maintenance.Register(s, app)
+	calendar.Register(s, app)
+	meals.Register(s, app)
+	crm.Register(s, app)
+	jobhunt.Register(s, app)
 
 	mcpHandler := server.NewStreamableHTTPServer(s)
 
